@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Brent Goldstein | B-Games</title>
+  <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/kulim-park-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/kulim-park-600.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
+    @font-face{font-family:'Poppins';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+    @font-face{font-family:'Kulim Park';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kulim-park-400.woff2) format('woff2')}
+    @font-face{font-family:'Kulim Park';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/kulim-park-600.woff2) format('woff2')}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #0cf53f;
+      --green2:  #09c34a;
+      --blue:    #4837ff;
+      --bg:      #0d0d0d;
+      --bg2:     #131313;
+      --bg3:     #1a1a1a;
+      --text:    #e8e8e8;
+      --muted:   #888;
+      --border:  rgba(12,245,63,.15);
+      --radius:  6px;
+      --ease:    cubic-bezier(.23, 1, .32, 1);
+      --mono:    'Poppins', monospace;
+      --sans:    'Kulim Park', sans-serif;
+      --grid-strong: rgba(9,195,74,0.35);
+      --grid-faint: rgba(9,195,74,0.12); 
+      color-scheme: light;
+    }
+
+    html { 
+      scroll-behavior: smooth; 
+      color-scheme: light;
+      forced-color-adjust: none
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--green2); border-radius: 2px; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1rem, 5vw, 3rem);
+      background: rgba(13,13,13,.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav.is-scrolled { backdrop-filter: blur(8px); }
+    .nav-sentinel {
+      position: absolute; top: 0; left: 0;
+      width: 1px; height: 1px;
+      pointer-events: none;
+    }
+
+    .nav__logo {
+      font-family: var(--mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -1px;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .nav__logo span { color: var(--text); }
+
+    .nav__links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav__links a {
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .nav__links a:hover { color: var(--green); }
+
+    .nav__cta {
+      font-family: var(--mono);
+      font-size: .8rem;
+      font-weight: 700;
+      padding: .5rem 1.2rem;
+      background: var(--green);
+      color: #000;
+      border-radius: var(--radius);
+      letter-spacing: .05em;
+      display: inline-block;
+      transition: transform .15s var(--ease), opacity .15s var(--ease);
+    }
+    .nav__cta:hover { background: var(--green2); }
+
+    .nav__hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+      width: 44px; height: 44px;
+      margin-right: -10px;
+      cursor: pointer; background: none; border: none; padding: 0;
+    }
+    .nav__hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text);
+      transform: translateY(0);
+      transition: transform .2s var(--ease), opacity .2s var(--ease);
+    }
+    .nav.is-open .nav__hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav.is-open .nav__hamburger span:nth-child(2) { opacity: 0; }
+    .nav.is-open .nav__hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .nav__hamburger { display: flex; }
+      .nav__links {
+        position: fixed; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        opacity: 0; visibility: hidden;
+        transform: translateY(-1rem);
+      }
+      .nav.is-open .nav__links {
+        opacity: 1; visibility: visible;
+        transform: none;
+        transition: transform .2s var(--ease), opacity .2s var(--ease);
+      }
+      .nav__links li { width: 100%; }
+      .nav__links a {
+        display: block;
+        padding: 1rem 2rem;
+        font-size: .9rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav__links .nav__cta {
+        margin: 1rem 2rem;
+        display: inline-block;
+        background: var(--green); color: #000;
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem clamp(1.5rem, 6vw, 6rem) 4rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      isolation: isolate; 
+    }
+
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      left: -20%;
+      right: -20%;
+      top: -20%;
+      bottom: -20%;
+      background-image:
+        linear-gradient(to bottom, transparent 47px, var(--grid) 47px),
+        linear-gradient(to right, transparent 47px, var(--grid) 47px);
+      background-size: 48px 48px;
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate3d(0,0,0);
+      backface-visibility: hidden;
+      contain: paint;
+    }
+
+    .hero::before { --grid: var(--grid-strong); will-change: transform; animation: moveS 20s linear infinite; }
+    .hero::after  { --grid: var(--grid-faint); animation: moveF 40s linear infinite; }
+    .hero.is-offscreen::before,
+    .hero.is-offscreen::after { animation-play-state: paused; }
+
+    @keyframes moveS { from{transform:translate3d(0,0,0)} to{transform:translate3d(-48px,-48px,0)} }
+    @keyframes moveF { from{transform:translate3d(0,0,0)} to{transform:translate3d(48px,48px,0)} }
+
+    .hero > .hero-inner,
+    .hero__inner { position: relative; z-index: 3; }
+
+    .hero .hero-glow {
+      position: absolute;
+      top: 20%; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(9,195,74,.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before,
+      .hero::after { animation: none; }
+      :is(.btn, .nav__cta, .card, .card__link, .hero__social a):active { opacity: .7; }
+      .nav__hamburger span { transition: opacity .2s; }
+      .nav .nav__links { transform: none; }
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__inner > div:first-child {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero__box {
+      width: fit-content;
+      box-sizing: border-box;
+      background: #000;
+      border: 3px solid #fff;
+      border-radius: 4px;
+      padding: .75rem 1rem;
+      background-clip: padding-box;
+      position: relative;
+      z-index: 20;
+    }
+
+    .hero__name {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -3px;
+      color: #fff;
+      margin: 0;
+      animation: fadeUp .6s .1s ease both;
+      position: relative;
+      z-index: 21;
+    }
+
+    .hero__name em {
+      font-style: normal;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+      z-index: 22;
+    }
+
+    .hero__roles {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      margin: 1.5rem 0 2rem;
+      animation: fadeUp .6s .2s ease both;
+    }
+
+    .hero__role {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: #fff;             
+      letter-spacing: .06em;
+      padding: .3rem .8rem;
+      border: 3px solid #fff; 
+      border-radius: 4px;
+      background: #000;          
+      background-clip: padding-box; 
+      position: relative;
+      z-index: 10; 
+    }
+
+    .hero__desc {
+      font-size: 1.05rem;
+      color: #fff;      
+      max-width: 520px;
+      line-height: 1.75;
+      animation: fadeUp .6s .3s ease both;
+      position: relative;
+      z-index: 10; 
+      padding: .3rem .8rem;
+      border: 3px solid #fff; 
+      border-radius: 4px;
+      background: #000;          
+      background-clip: padding-box; 
+    }
+
+    .hero__actions {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin-top: 2.5rem;
+      animation: fadeUp .6s .4s ease both;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--mono); font-size: .85rem; font-weight: 700;
+      padding: .75rem 1.6rem;
+      border-radius: var(--radius);
+      transition: transform .18s var(--ease), opacity .18s var(--ease);
+      cursor: pointer; border: none;
+    }
+    .btn--primary {
+      background: var(--green); color: #000;
+    }
+    .btn--primary:hover { background: #fff; }
+    .btn--outline {
+      color: #fff;             
+      letter-spacing: .06em;
+      padding: .3rem .8rem;
+      border: 3px solid #fff; 
+      border-radius: 4px;
+      background: #000;          
+      background-clip: padding-box; 
+      position: relative;
+      z-index: 10; 
+    }
+    .btn--outline:hover { border-color: var(--green); color: var(--green); }
+
+    .hero__social {
+      display: flex; gap: 1.2rem; margin-top: 2rem;
+      animation: fadeUp .6s .5s ease both;
+    }
+    .hero__social a {
+      color: var(--muted); font-size: 1.2rem;
+      transition: transform .18s var(--ease), opacity .18s var(--ease);
+    }
+    .hero__social a:hover { color: var(--green); }
+
+    .icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -.125em; flex-shrink: 0; }
+
+    .hero__avatar-wrap { display: block; flex-shrink: 0; }
+    .hero__avatar {
+      display: block;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      object-fit: cover;
+      box-shadow: 0 0 40px rgba(12,245,63,.2);
+      animation: fadeUp .6s .2s ease both;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .hero__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero__avatar-wrap { order: -1; margin: 0 auto; }
+      .hero__avatar { width: 140px; height: 140px; }
+      .hero__roles, .hero__actions, .hero__social { justify-content: center; }
+      .hero__desc { margin: 0 auto; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding-top: 6rem; }
+      .hero__box { padding: .5rem .75rem; }
+      .hero__name { letter-spacing: -2px; }
+      .hero__roles { margin: 1rem 0 1.25rem; gap: .4rem; }
+      .hero__actions { margin-top: 1.5rem; gap: .75rem; }
+      .hero__social { margin-top: 1.25rem; }
+    }
+
+    .gb-feature {
+      display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+      max-width: 908px; margin: 5rem auto 0;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 2px solid var(--green); border-radius: var(--radius);
+      background: #000;
+      box-shadow: 0 0 40px rgba(12,245,63,.2);
+    }
+    .gb-feature .section__intro { margin-bottom: 1.5rem; }
+    .gb-feature__device { display: block; transition: transform .18s var(--ease); }
+    .gb-feature__device img { display: block; width: 240px; height: auto; border-radius: 8px 8px 27px 27px; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .gb-feature__device:hover { transform: translateY(-6px); }
+    }
+    @media (max-width: 768px) {
+      .gb-feature { grid-template-columns: 1fr; justify-items: center; text-align: center; margin: 3rem 1rem 0; gap: 2rem; }
+      .gb-feature__device img { width: 200px; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .sprite { position: absolute; }
+    .section__intro { color: var(--muted); max-width: 520px; }
+    .section {
+      padding: 6rem clamp(1.5rem, 6vw, 6rem);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section__label {
+      font-family: var(--mono); font-size: .75rem;
+      color: var(--green); letter-spacing: .15em; text-transform: uppercase;
+      display: flex; align-items: center; gap: .6rem;
+      margin-bottom: 1rem;
+    }
+    .section__label::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--border);
+      max-width: 80px;
+    }
+
+    .section__title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -1px;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .reveal > * { transition: opacity .5s ease, transform .5s ease; }
+    html.js .reveal > * { opacity: 0; transform: translateY(16px); }
+    html.js .reveal.is-in > * { opacity: 1; transform: none; }
+    .reveal > :nth-child(2) { transition-delay: .06s; }
+    .reveal > :nth-child(3) { transition-delay: .12s; }
+    .reveal > :nth-child(4) { transition-delay: .18s; }
+    .reveal > :nth-child(n+5) { transition-delay: .24s; }
+
+    #about { border-top: 1px solid var(--border); }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: start;
+      min-width: 0;
+    }
+
+    .about__text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .about__text h3 { color: #fff; font-size: 1.2rem; margin-bottom: 1rem; }
+    .about__text p + h3 { margin-top: 2rem; }
+    .about__text strong, .hero__desc strong { color: #fff; }
+    .skills h3 { color: #fff; font-size: 1.1rem; margin-bottom: 1rem; }
+    .about__text a { color: var(--green); }
+    .about__text a:hover { text-decoration: underline; }
+
+    .about__contact {
+      margin-top: 1.5rem;
+      display: flex; align-items: center; gap: .6rem;
+      font-family: var(--mono); font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .skills {
+      width: 100%;
+      min-width: 0;
+      overflow: visible;
+    }
+
+    .skills__list {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: 2rem;
+      align-items: flex-start;
+      align-content: flex-start;
+      max-width: 100%;
+    }
+    .skill-tag {
+      font-family: var(--mono); font-size: .72rem;
+      padding: .3rem .7rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+      white-space: normal;
+      word-break: break-word; 
+      max-width: 14rem; 
+      box-sizing: border-box;
+    }
+    .skill-tag:hover { border-color: var(--green); color: var(--green); }
+
+    .about__ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 520px) {
+      .skill-tag { max-width: none; }
+    }
+
+    @media (max-width: 768px) {
+      .about__grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills { margin-top: 0.5rem; }
+    }
+
+    #projects { border-top: 1px solid var(--border); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .2s var(--ease), opacity .2s var(--ease);
+      position: relative;
+    }
+    .card:hover {
+      border-color: rgba(12,245,63,.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,.4);
+    }
+
+    .card__img {
+      width: 100%; height: 200px;
+      object-fit: cover;
+      background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--green);
+    }
+
+    .card__body { padding: 1.5rem; }
+    .card__body h3 {
+      font-size: 1.15rem; font-weight: 700;
+      color: #fff; margin-bottom: .5rem;
+    }
+    .card__body p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+    .card__link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: var(--mono); font-size: .75rem;
+      color: var(--green); margin-top: 1rem;
+      transition: transform .15s var(--ease), opacity .15s var(--ease);
+    }
+    .card__link .icon { transition: transform .2s var(--ease); }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .btn:hover { transform: translateY(-2px); }
+      .nav__cta:hover { transform: translateY(-1px); }
+      .card:hover { transform: translateY(-6px); }
+      .hero__social a:hover { transform: translateY(-3px); }
+      .card__link:hover .icon { transform: translateX(3px); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :is(.btn, .nav__cta, .card, .card__link, .hero__social a):active { transform: scale(.97); }
+    }
+
+    .stats {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .stats__inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 3rem clamp(1.5rem, 6vw, 6rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat__num {
+      font-size: 2.5rem; font-weight: 800;
+      color: var(--green); font-family: var(--mono);
+      line-height: 1;
+    }
+    .stat__label {
+      font-size: .8rem; color: var(--muted);
+      font-family: var(--mono); letter-spacing: .08em;
+      margin-top: .4rem; text-transform: uppercase;
+    }
+
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 3rem clamp(1.5rem, 6vw, 6rem);
+    }
+    .footer__inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer__logo {
+      font-family: var(--mono); font-size: 1.2rem;
+      font-weight: 700; color: var(--green);
+    }
+    .footer__rights {
+      font-family: var(--mono); font-size: .75rem;
+      color: var(--muted);
+    }
+    .footer__icons {
+      display: flex; gap: 1.2rem;
+    }
+    .footer__icons a {
+      color: var(--muted); font-size: 1.1rem;
+    }
+    .footer__icons a:hover { color: var(--green); }
+
+    .divider {
+      width: 40px; height: 3px;
+      background: var(--green);
+      border-radius: 2px;
+      margin: 1rem 0 1.5rem;
+    }
+
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="itch-io" viewBox="0 0 512 512"><path d="M71.92 34.77C50.2 47.67 7.4 96.84 7 109.73v21.34c0 27.06 25.29 50.84 48.25 50.84 27.57 0 50.54-22.85 50.54-50 0 27.12 22.18 50 49.76 50s49-22.85 49-50c0 27.12 23.59 50 51.16 50h.5c27.57 0 51.16-22.85 51.16-50 0 27.12 21.47 50 49 50s49.76-22.85 49.76-50c0 27.12 23 50 50.54 50 23 0 48.25-23.78 48.25-50.84v-21.34c-.4-12.9-43.2-62.07-64.92-75C372.56 32.4 325.76 32 256 32S91.14 33.1 71.92 34.77zm132.32 134.39c-22 38.4-77.9 38.71-99.85.25-13.17 23.14-43.17 32.07-56 27.66-3.87 40.15-13.67 237.13 17.73 269.15 80 18.67 302.08 18.12 379.76 0 31.65-32.27 21.32-232 17.75-269.15-12.92 4.44-42.88-4.6-56-27.66-22 38.52-77.85 38.1-99.85-.24-7.1 12.49-23.05 28.94-51.76 28.94a57.54 57.54 0 0 1-51.75-28.94zm-41.58 53.77c16.47 0 31.09 0 49.22 19.78a436.91 436.91 0 0 1 88.18 0C318.22 223 332.85 223 349.31 223c52.33 0 65.22 77.53 83.87 144.45 17.26 62.15-5.52 63.67-33.95 63.73-42.15-1.57-65.49-32.18-65.49-62.79-39.25 6.43-101.93 8.79-155.55 0 0 30.61-23.34 61.22-65.49 62.79-28.42-.06-51.2-1.58-33.94-63.73 18.67-67 31.56-144.45 83.88-144.45zM256 270.79s-44.38 40.77-52.35 55.21l29-1.17v25.32c0 1.55 21.34.16 23.33.16 11.65.54 23.31 1 23.31-.16v-25.28l29 1.17c-8-14.48-52.35-55.24-52.35-55.24z"/></symbol>
+    <symbol id="file-arrow-down" viewBox="-64 0 512 512"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM216 232V334.1l31-31c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-72 72c-9.4 9.4-24.6 9.4-33.9 0l-72-72c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l31 31V232c0-13.3 10.7-24 24-24s24 10.7 24 24z"/></symbol>
+    <symbol id="github" viewBox="-8 0 512 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+    <symbol id="linkedin" viewBox="-32 0 512 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol>
+    <symbol id="envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+    <symbol id="gamepad" viewBox="0 -64 640 640"><path d="M192 64C86 64 0 150 0 256S86 448 192 448H448c106 0 192-86 192-192s-86-192-192-192H192zM496 248c-22.1 0-40-17.9-40-40s17.9-40 40-40s40 17.9 40 40s-17.9 40-40 40zm-24 56c0 22.1-17.9 40-40 40s-40-17.9-40-40s17.9-40 40-40s40 17.9 40 40zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24v32h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H216v32c0 13.3-10.7 24-24 24s-24-10.7-24-24V280H136c-13.3 0-24-10.7-24-24s10.7-24 24-24h32V200z"/></symbol>
+    <symbol id="arrow-right" viewBox="-32 0 512 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+    <symbol id="briefcase" viewBox="0 0 512 512"><path d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></symbol>
+    <symbol id="film" viewBox="0 0 512 512"><path fill-rule="evenodd" d="M48 64h416a32 32 0 0 1 32 32v320a32 32 0 0 1-32 32H48a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32zm16 48v48h48v-48zm0 96v48h48v-48zm0 96v48h48v-48zm336-192v48h48v-48zm0 96v48h48v-48zm0 96v48h48v-48zM160 112v288h192V112z"/></symbol>
+  </svg>
+
+  <div class="nav-sentinel" aria-hidden="true"></div>
+  <nav class="nav">
+    <a href="#home" class="nav__logo">B<span>-Games</span></a>
+
+    <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="Brent_Goldstein_Resume.pdf" target="_blank">Resume</a></li>
+      <li><a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank">LinkedIn</a></li>
+      <li><a href="gamebrent_index.html" target="_blank">GameBrent</a></li>
+      <li><a href="https://gorillabman.itch.io/" target="_blank" class="nav__cta">
+        <svg class="icon" aria-hidden="true"><use href="#itch-io"/></svg> Projects
+      </a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="hero__inner">
+      <div>
+        <div class="hero__box">
+        <h1 class="hero__name">Brent<br><em>Goldstein</em></h1>
+        </div>
+        <div class="hero__roles">
+          <span class="hero__role">Machine Learning and Data Science</span>
+          <span class="hero__role">Software Engineer</span>
+          <span class="hero__role">Game Designer</span>
+          <span class="hero__role">Sole Proprietor</span>
+        </div>
+        <p class="hero__desc">
+          I'm a machine learning engineer and data scientist, and the sole proprietor of <strong>B-Games</strong>.
+          I make games for game jams and personal projects, and build ML systems at ADP.
+        </p>
+        <div class="hero__actions">
+          <a href="gamebrent_index.html" target="_blank" class="btn btn--primary">
+            <svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg> Play GameBrent
+          </a>
+          <a href="https://gorillabman.itch.io/" target="_blank" class="btn btn--outline">
+            <svg class="icon" aria-hidden="true"><use href="#itch-io"/></svg> View Projects
+          </a>
+          <a href="Brent_Goldstein_Resume.pdf" target="_blank" class="btn btn--outline">
+            <svg class="icon" aria-hidden="true"><use href="#file-arrow-down"/></svg> Download CV
+          </a>
+        </div>
+        <div class="hero__social">
+          <a href="https://github.com/bman7222" target="_blank" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+          <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+          <a href="https://gorillabman.itch.io/" target="_blank" aria-label="Itch.io"><svg class="icon" aria-hidden="true"><use href="#itch-io"/></svg></a>
+          <a href="mailto:bman7222@icloud.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg></a>
+        </div>
+      </div>
+      <picture class="hero__avatar-wrap">
+        <source srcset="images/pfp-330.webp" type="image/webp" />
+        <img src="images/pfp-330.jpg" alt="Brent Goldstein" class="hero__avatar" width="220" height="220" fetchpriority="high" />
+      </picture>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stats__inner reveal">
+      <div>
+        <div class="stat__num">10+</div>
+        <div class="stat__label">Personal Projects</div>
+      </div>
+      <div>
+        <div class="stat__num">3+</div>
+        <div class="stat__label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat__num">1</div>
+        <div class="stat__label">Game Jam Club</div>
+      </div>
+      <div>
+        <div class="stat__num">∞</div>
+        <div class="stat__label">Passion</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="gamebrent">
+    <div class="gb-feature reveal">
+      <div>
+        <p class="section__label">Playable Portfolio</p>
+        <h2 class="section__title">Play my portfolio on a GameBrent</h2>
+        <p class="section__intro">My projects and skills on a handheld I built for the browser. Use the D-pad and the A and B buttons, just like the real thing.</p>
+        <a href="gamebrent_index.html" target="_blank" class="btn btn--primary">
+          <svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg> Press Start
+        </a>
+      </div>
+      <a href="gamebrent_index.html" target="_blank" class="gb-feature__device">
+        <img src="images/gamebrent-400.webp" alt="Open GameBrent, a Game Boy style portfolio" width="400" height="617" loading="lazy" />
+      </a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section reveal">
+      <p class="section__label">01 — About</p>
+      <h2 class="section__title">The Studio & The Maker</h2>
+      <div class="divider"></div>
+
+      <div class="about__grid">
+        <div class="about__text">
+          <h3>B-Games</h3>
+          <p>B-Games makes games and software, many of them built in game jams.</p>
+          <p>B-Games is a sole proprietorship founded by Brent Maxwell Goldstein. Projects and game jams are viewable on <a href="https://github.com/bman7222" target="_blank">GitHub</a> and <a href="https://gorillabman.itch.io/" target="_blank">Itch.io</a>.</p>
+
+          <h3>Hi, I'm Brent</h3>
+          <p>I created B-Games in September 2019 during my junior year of high school and have been building ever since. I'm a machine learning engineer and data scientist with a background in algorithms, data structures, and software engineering.</p>
+          <p>At <strong>ADP</strong> I work as a Software Engineer, where I've shipped products, created ML deployment pipelines, developed dashboards, and made internal tooling used by hundreds of engineers. Before that I built <strong>Artificial Intelligence Agents</strong> in Unity and C#, using table-based and neural network Q-Learning, Unity ML-Agents, and custom Dijkstra heat maps for pathfinding. I was also the programmer, game designer, and level designer on <strong>Bottled Up</strong>, leading character, combat, and enemy AI work, and I've competed in many game jams through the RPI Game Jam Club.</p>
+          <p>Some things I've worked on recently: cutting onboarding time for the ADP AI Agent Platform and RAG retrieval latency, migrating 300+ models into Unity Catalog, building ADP's AI Playground dashboard, and leading the team that delivered ADP's first secure RAG system with PII scanning and full session history.</p>
+
+          <div class="about__contact">
+            <svg class="icon" aria-hidden="true"><use href="#envelope"/></svg> bman7222@icloud.com
+          </div>
+
+          <div class="about__ctas">
+            <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="btn btn--outline">Hire Me</a>
+            <a href="Brent_Goldstein_Resume.pdf" target="_blank" class="btn btn--outline">Download CV</a>
+          </div>
+        </div>
+
+        <div class="skills" aria-label="Skills">
+          <h3>// Skills</h3>
+        
+          <div class="skills__list" role="list">
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">C</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">C++</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">C#</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Java</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Python</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">JavaScript</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">TypeScript</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">SQL</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">HTML/CSS</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Flutterflow</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">MIPS</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Haskell</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Scheme</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Prolog</span>
+        
+            <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Unreal Engine 4</span>
+            <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Godot</span>
+            <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Game Maker Studio 2</span>
+            <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Unity / VS</span>
+            <span class="skill-tag" role="listitem" data-category="Game Dev Tools" title="Game Dev Tools">ImGui</span>
+        
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">Windows</span>
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">macOS</span>
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">Linux</span>
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">Ubuntu</span>
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">Visual Studio</span>
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">VS Code</span>
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">Rider</span>
+            <span class="skill-tag" role="listitem" data-category="OS IDE" title="Operating System or IDE">Eclipse</span>
+        
+            <span class="skill-tag" role="listitem" data-category="Version Control" title="Version Control">Git</span>
+            <span class="skill-tag" role="listitem" data-category="Version Control" title="Version Control">GitHub</span>
+            <span class="skill-tag" role="listitem" data-category="Version Control" title="Version Control">Bitbucket</span>
+            <span class="skill-tag" role="listitem" data-category="Version Control" title="Version Control">Perforce</span>
+            <span class="skill-tag" role="listitem" data-category="Artifacts" title="Artifact Repositories">JFrog</span>
+        
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">AWS</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">SageMaker</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Azure</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">GCP</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Databricks</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Unity Catalog</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Mlflow</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Arize</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Fiddler</span>
+        
+            <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Docker</span>
+            <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Kubernetes</span>
+            <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Helm</span>
+            <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">kubectl</span>
+            <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Terraform</span>
+        
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">Jenkins</span>
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">CI/CD pipelines</span>
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">Automated testing</span>
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">Gauntlet</span>
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">JUnit</span>
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">MS Unit Testing</span>
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">MS C++ Unit Test</span>
+
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Machine Learning</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Deep Learning</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">PyTorch</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">TensorFlow</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Scikit-learn</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">NLP</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Embedding Models</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Vector Indexing</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Flask</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">REST APIs</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Postman</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">OpenAI</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Anthropic Claude</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Strands Agents</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">ADK Agents</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Langchain</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Model Registry</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">MCP Tools/Skills</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">WEBEX API integration</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">RAG (Retrieval-Augmented Generation)</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">AI Guardrails</span>
+
+            <span class="skill-tag" role="listitem" data-category="Data Viz" title="Data & Visualization">Pandas</span>
+            <span class="skill-tag" role="listitem" data-category="Data Viz" title="Data & Visualization">NumPy</span>
+            <span class="skill-tag" role="listitem" data-category="Data Viz" title="Data & Visualization">Matplotlib</span>
+            <span class="skill-tag" role="listitem" data-category="Data Viz" title="Data & Visualization">Seaborn</span>
+            <span class="skill-tag" role="listitem" data-category="Data Viz" title="Data & Visualization">Tableau</span>
+            <span class="skill-tag" role="listitem" data-category="Data Viz" title="Data & Visualization">Power BI</span>
+            <span class="skill-tag" role="listitem" data-category="Data Viz" title="Data & Visualization">Streamlit</span>
+            <span class="skill-tag" role="listitem" data-category="Process" title="Process & Tools">Agile</span>
+            <span class="skill-tag" role="listitem" data-category="Process" title="Process & Tools">JIRA</span>
+            <span class="skill-tag" role="listitem" data-category="Process" title="Process & Tools">OpsGenie</span>
+            <span class="skill-tag" role="listitem" data-category="Process" title="Process & Tools">Miro</span>
+        
+            <span class="skill-tag" role="listitem" data-category="Web" title="Web Frameworks">Node.js</span>
+            <span class="skill-tag" role="listitem" data-category="Web" title="Web Frameworks">React</span>
+        
+            <span class="skill-tag" role="listitem" data-category="Art Tool" title="Art and Design Tools">Blender</span>
+            <span class="skill-tag" role="listitem" data-category="Art Tool" title="Art and Design Tools">Photoshop</span>
+            <span class="skill-tag" role="listitem" data-category="Art Tool" title="Art and Design Tools">Illustrator</span>
+            <span class="skill-tag" role="listitem" data-category="Art Tool" title="Art and Design Tools">Clip Studio Paint</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section reveal">
+      <p class="section__label">02 — Work</p>
+      <h2 class="section__title">Projects & Games</h2>
+      <div class="divider"></div>
+      <p class="section__intro">
+        Games and software from game jams, personal projects, and my work at ADP. The full catalogue is on Itch.io and GitHub.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card__img"><svg class="icon" aria-hidden="true"><use href="#film"/></svg></div>
+          <div class="card__body">
+            <h3>Clip Deck</h3>
+            <p>Offline iPhone video player for language learners. Watch your own episodes with subtitles, turn any line into an Anki card with audio and a screenshot, and sync to desktop Anki. SwiftUI, SwiftData, AVFoundation.</p>
+            <a href="https://github.com/bman7222/clip-deck" target="_blank" rel="noopener" class="card__link">View on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__img"><svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg></div>
+          <div class="card__body">
+            <h3>Game Jam Projects</h3>
+            <p>Games built under time limits with the RPI Game Jam Club.</p>
+            <a href="https://gorillabman.itch.io/" target="_blank" class="card__link">View on Itch.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__img"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></div>
+          <div class="card__body">
+            <h3>Open Source Work</h3>
+            <p>Repos for game engines, tools, and experiments, including Godot and Unreal Engine 4.</p>
+            <a href="https://github.com/bman7222" target="_blank" class="card__link">View on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__img"><svg class="icon" aria-hidden="true"><use href="#briefcase"/></svg></div>
+          <div class="card__body">
+            <h3>ADP Machine Learning and Data Science</h3>
+            <p>Dashboards, model registration pipelines, and leading teams across multiple platforms.</p>
+            <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="card__link">View LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__img"><svg class="icon" aria-hidden="true"><use href="#briefcase"/></svg></div>
+          <div class="card__body">
+            <h3>Artificial Intelligence Agents</h3>
+            <p>Unity and C# agents using table-based and neural network Q-Learning, ML-Agents trained in Python, Dijkstra heat-map pathfinding, and a GPT-driven text adventure.</p>
+            <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="card__link">View LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__img"><svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg></div>
+          <div class="card__body">
+            <h3>Bottled Up</h3>
+            <p>Programmer, game designer, and level designer. Led character and combat features, gray-boxed levels, scripted enemy AI pathing and behavior in Unity C#, and managed Perforce.</p>
+            <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="card__link">View LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer__inner">
+      <span class="footer__logo">B-Games</span>
+      <span class="footer__rights">© B-Games 2025. All rights reserved.</span>
+      <div class="footer__icons">
+        <a href="https://github.com/bman7222" target="_blank" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+        <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+        <a href="https://gorillabman.itch.io/" target="_blank" aria-label="Itch.io"><svg class="icon" aria-hidden="true"><use href="#itch-io"/></svg></a>
+        <a href="mailto:bman7222@icloud.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    const nav = document.querySelector('.nav');
+    const setMenu = open => {
+      nav.classList.toggle('is-open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    };
+    hamburger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    const hero = document.querySelector('.hero');
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-scrolled', !e.isIntersecting))
+      .observe(document.querySelector('.nav-sentinel'));
+    new IntersectionObserver(([e]) => hero.classList.toggle('is-offscreen', !e.isIntersecting))
+      .observe(hero);
+
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        reveal.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
+  </script>
+</body>
+</html>

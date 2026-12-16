@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>B-Games | Brent Goldstein</title>
+<link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/press-start-2p.woff2) format('woff2')}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323.woff2) format('woff2')}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --fs-s:7px;
+  --fs-m:8px;
+  --gb-body:#c8c8b0;
+  --gb-body-dark:#a8a896;
+  --gb-body-shadow:#888878;
+  --gb-screen-bezel:#2a2a2a;
+  --gb-screen-bg:#8bac0f;
+  --gb-screen-dark:#306230;
+  --gb-screen-lightest:#e0f8cf;
+  --gb-dpad:#2a2060;
+  --gb-ab:#1e6fbf;
+  --gb-ab-dark:#154f8f;
+  --gb-start-sel:#555545;
+  --gb-speaker:#aaa898;
+  --gb-led:#cc0000;
+  --gb-led-glow:#ff4444;
+  --gb-label:#333320;
+  --pixel:'Press Start 2P',monospace;
+  --vt:'VT323',monospace;
+}
+html,body{
+  min-height:100%;
+  background:#1a1a2e;
+  background-image:
+    radial-gradient(ellipse at 20% 50%,rgba(72,61,139,.3) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 20%,rgba(26,26,46,.8) 0%,transparent 60%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:2rem 1rem 4rem;
+  font-family:var(--pixel);
+  color-scheme: light;
+  forced-color-adjust: none
+}
+.page-title{
+  color:#9bbc0f;
+  font-size:.55rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  text-shadow:0 0 12px rgba(155,188,15,.6);
+  font-family:var(--pixel);
+}
+.gamebrent{
+  --w:min(360px,100vw - 2rem);
+  width:var(--w);
+  background:var(--gb-body);
+  border-radius:12px 12px 40px 40px;
+  box-shadow:
+    inset -4px -4px 8px rgba(0,0,0,.25),
+    inset 4px 4px 8px rgba(255,255,255,.6),
+    0 20px 60px rgba(0,0,0,.7),
+    0 4px 20px rgba(0,0,0,.5);
+  position:relative;
+  padding-bottom:24px;
+}
+.gamebrent::before{
+  content:'';
+  position:absolute;
+  top:54%;
+  left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,transparent 0%,var(--gb-body-dark) 15%,var(--gb-body-shadow) 50%,var(--gb-body-dark) 85%,transparent 100%);
+}
+.gb-top{padding:20px 20px 0;}
+.gb-dotmatrix-label{
+  font-family:var(--pixel);
+  font-size:var(--fs-s);
+  color:var(--gb-label);
+  letter-spacing:.15em;
+  text-align:center;
+  margin-bottom:6px;
+  opacity:.7;
+}
+.gb-screen-bezel{
+  background:var(--gb-screen-bezel);
+  border-radius:8px 8px 20px 20px;
+  padding:14px 16px 20px;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.8),inset 0 0 0 2px #111;
+  position:relative;
+}
+.gb-led{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--gb-led);
+  box-shadow:0 0 6px var(--gb-led-glow),0 0 12px rgba(255,68,68,.4);
+  position:absolute;
+  top:4px;left:8px;
+}
+.gb-led-label{
+  position:absolute;
+  top:4px;left:19px;
+  font-family:var(--pixel);
+  font-size:var(--fs-s);
+  color:#666;
+  letter-spacing:.05em;
+}
+.gb-screen{
+  background:var(--gb-screen-bg);
+  border-radius:3px;
+  width:100%;
+  aspect-ratio:160/144;
+  overflow:hidden;
+  position:relative;
+  box-shadow:inset 0 0 0 2px var(--gb-screen-dark),inset 0 2px 12px rgba(0,0,0,.4);
+}
+.gb-screen::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0px,rgba(0,0,0,.06) 1px,transparent 1px,transparent 3px);
+  pointer-events:none;
+  z-index:10;
+}
+.screen-content{
+  width:100%;height:100%;
+  overflow-y:auto;overflow-x:hidden;
+  color:var(--gb-screen-dark);
+  font-family:var(--vt);
+  font-size:1.05rem;
+  line-height:1.4;
+  padding:8px 10px;
+  scrollbar-width:none;
+  position:relative;z-index:1;
+}
+.screen-content::-webkit-scrollbar{display:none;}
+/* Hidden pages stay laid out so switching pages does not force a full relayout on the A press. */
+.page{position:absolute;top:0;left:0;right:0;height:0;overflow:hidden;visibility:hidden;}
+.page:not(.active) *{animation-play-state:paused;}
+.page.active{position:static;height:auto;min-height:100%;overflow:visible;visibility:visible;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.boot-screen{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  height:100%;text-align:center;
+}
+.boot-logo{
+  font-family:var(--pixel);font-size:.75rem;
+  color:var(--gb-screen-dark);line-height:1.6;
+  animation:fadeIn .5s ease;
+}
+.boot-blink{
+  font-size:.6rem;color:var(--gb-screen-dark);
+  margin-top:10px;animation:blink 1s step-end infinite;
+}
+.scr-h1{
+  font-family:var(--pixel);font-size:var(--fs-m);
+  color:var(--gb-screen-dark);
+  border-bottom:2px solid var(--gb-screen-dark);
+  padding-bottom:4px;margin-bottom:8px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.scr-h2{
+  font-family:var(--pixel);font-size:var(--fs-m);
+  color:var(--gb-screen-dark);margin:8px 0 4px;
+}
+.scr-p{
+  font-size:.95rem;color:var(--gb-screen-dark);
+  margin-bottom:6px;line-height:1.5;
+}
+.scr-tag{
+  display:inline-block;
+  border:1px solid var(--gb-screen-dark);
+  font-size:.75rem;padding:1px 4px;
+  margin:1px 2px;border-radius:1px;
+}
+.scr-link{
+  color:var(--gb-screen-dark);font-size:.85rem;
+  border-bottom:1px solid;text-decoration:none;
+}
+.scr-link:hover{opacity:.7;}
+.scr-divider{border:none;border-top:1px solid var(--gb-screen-dark);margin:6px 0;opacity:.4;}
+.scr-avatar{
+  font-family:var(--pixel);font-size:var(--fs-m);
+  border:2px solid var(--gb-screen-dark);
+  padding:6px;text-align:center;line-height:1.8;margin-bottom:8px;
+}
+.menu-item{
+  font-family:var(--pixel);font-size:var(--fs-m);
+  padding:3px 8px;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  border-radius:2px;transition:background .15s;
+}
+.menu-item:hover,.menu-item.selected{
+  background:var(--gb-screen-dark);
+  color:var(--gb-screen-lightest);
+}
+.menu-cursor{color:var(--gb-screen-dark);font-size:.45rem;}
+.stat-row{
+  display:flex;justify-content:space-between;
+  font-size:.9rem;padding:2px 0;
+  border-bottom:1px dashed rgba(48,98,48,.3);
+}
+.stat-val{font-family:var(--pixel);font-size:var(--fs-m);}
+.proj-card{
+  border:2px solid var(--gb-screen-dark);
+  padding:6px 8px;margin-bottom:8px;border-radius:2px;
+}
+.proj-title{font-family:var(--pixel);font-size:var(--fs-m);margin-bottom:4px;}
+.proj-desc{font-size:.85rem;}
+.skills-grid{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.gb-brand{
+  text-align:center;margin-top:10px;
+  font-family:var(--pixel);font-size:var(--fs-s);
+  color:var(--gb-label);letter-spacing:.1em;
+}
+.gb-brand span{font-style:italic;letter-spacing:.02em;}
+.gb-controls{
+  padding:16px 20px 0;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:0;align-items:center;
+}
+.dpad{position:relative;width:calc(var(--w)*.2);height:calc(var(--w)*.2);justify-self:start;z-index: 60;touch-action: none;}
+
+.dpad-h,.dpad-v{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .1s;background:var(--gb-dpad);border-radius:3px;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.15),inset -1px -1px 2px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.4);
+}
+.dpad-h{width:100%;height:33.34%;}
+.dpad-v{width:33.34%;height:100%;}
+.dpad-h:active,.dpad-v:active{transform:translate(-50%,-50%) scale(.96);}
+.dpad-center{
+  pointer-events:none;position:absolute;width:33.34%;height:33.34%;
+  background:var(--gb-dpad);top:50%;left:50%;
+  transform:translate(-50%,-50%);border-radius:2px;
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.1),inset -1px -1px 2px rgba(0,0,0,.3);
+}
+.dpad-arrow{pointer-events:none;position:absolute;width:0;height:0;opacity:.4;}
+.dpad-arrow.up{border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid rgba(255,255,255,.6);top:3px;left:50%;transform:translateX(-50%);}
+.dpad-arrow.dn{border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid rgba(255,255,255,.6);bottom:3px;left:50%;transform:translateX(-50%);}
+.dpad-arrow.lt{border-top:4px solid transparent;border-bottom:4px solid transparent;border-right:5px solid rgba(255,255,255,.6);left:3px;top:50%;transform:translateY(-50%);}
+.dpad-arrow.rt{border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid rgba(255,255,255,.6);right:3px;top:50%;transform:translateY(-50%);}
+.gb-mid-buttons{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.gb-sel-start{display:flex;gap:12px;}
+.ss-btn-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.ss-btn{
+  width:32px;height:10px;
+  background:var(--gb-start-sel);border-radius:5px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.5),inset 0 -1px 1px rgba(255,255,255,.1),0 1px 3px rgba(0,0,0,.4);
+  cursor:pointer;transition:transform .1s;position:relative;transform:scale(1);touch-action:manipulation;
+}
+.ss-btn::after{content:'';position:absolute;inset:-8px -4px;}
+.ss-btn:active{transform:scale(.9) translateY(1px);box-shadow:inset 0 2px 3px rgba(0,0,0,.6);}
+.ss-label{font-family:var(--pixel);font-size:var(--fs-s);color:var(--gb-label);letter-spacing:.05em;}
+.ab-buttons{justify-self:end;position:relative;width:calc(var(--w)*.222);height:calc(var(--w)*.2);}
+.ab-btn{
+  position:absolute;width:calc(var(--w)*.0778);height:calc(var(--w)*.0778);
+  border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--pixel);font-size:var(--fs-m);
+  color:rgba(255,255,255,.85);font-weight:bold;
+  transition:transform .1s;user-select:none;transform:scale(1);touch-action:manipulation;
+}
+.ab-btn::after{content:'';position:absolute;inset:-6px;}
+.ab-btn:active{transform:scale(.88) translateY(1px);}
+[role=button]:focus-visible{outline:2px solid var(--gb-screen-dark);outline-offset:3px;}
+.btn-b{
+  background: radial-gradient(circle at 35% 35%, #1e6fbf, var(--gb-ab-dark));
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,.4),
+              inset 1px 1px 3px rgba(255,255,255,.25),
+              0 3px 6px rgba(0,0,0,.4);
+  bottom:0;
+  left:0;
+}
+
+.btn-a{
+  background: radial-gradient(circle at 35% 35%, #1e6fbf, var(--gb-ab-dark));
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,.4),
+              inset 1px 1px 3px rgba(255,255,255,.25),
+              0 3px 6px rgba(0,0,0,.4);
+  top:0;
+  right:0;
+}
+.btn-b:active,.btn-a:active{box-shadow:inset 2px 2px 4px rgba(0,0,0,.5),inset -1px -1px 2px rgba(255,255,255,.1),0 1px 3px rgba(0,0,0,.4);}
+.ab-labels{position:absolute;bottom:-14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 2px;}
+.ab-label{font-family:var(--pixel);font-size:var(--fs-s);color:var(--gb-label);}
+.gb-speaker{
+  margin:18px 20px 0;
+  display:flex;justify-content:flex-end;
+  gap:4px;padding-right:12px;
+}
+.speaker-dot{
+  width:4px;height:4px;border-radius:50%;
+  background:var(--gb-speaker);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.3);
+}
+.speaker-col{display:flex;flex-direction:column;gap:4px;}
+.speaker-col:nth-child(1){margin-top:8px;}
+.speaker-col:nth-child(2){margin-top:4px;}
+.speaker-col:nth-child(3){margin-top:0;}
+.speaker-col:nth-child(4){margin-top:4px;}
+.speaker-col:nth-child(5){margin-top:8px;}
+.gb-bottom-details{
+  display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:space-between;align-items:flex-end;
+  padding:12px 20px 8px;margin-top:4px;
+}
+.gb-phones-label{font-family:var(--pixel);font-size:var(--fs-s);color:var(--gb-label);letter-spacing:.05em;opacity:.6;}
+.gb-model{order:3;flex-basis:100%;font-family:var(--pixel);font-size:var(--fs-s);color:var(--gb-label);opacity:.5;text-align:center;}
+.nav-hint{
+  margin-top:1rem;
+  font-family:var(--pixel);font-size:var(--fs-s);
+  color:rgba(155,188,15,.5);text-align:center;line-height:1.8;letter-spacing:.08em;
+}
+</style>
+</head>
+<body>
+
+<p class="page-title">★ B-Games Portfolio ★</p>
+
+<div class="gamebrent" role="main">
+  <div class="gb-top">
+    <div class="gb-dotmatrix-label">SEE WHAT THE HYPE IS ABOUT</div>
+    <div class="gb-screen-bezel">
+      <div class="gb-led" title="Power ON"></div>
+      <span class="gb-led-label">PWR</span>
+
+      <div class="gb-screen" aria-label="Portfolio screen">
+        <div class="screen-content" id="screenContent">
+
+          <div class="page active" id="page-menu">
+            <div class="boot-screen">
+              <div class="boot-logo">
+                ★  B-GAMES  ★<br>
+                BRENT GOLDSTEIN<br>
+                ─────────────
+              </div>
+              <div style="margin-top:6px;width:100%;">
+                <div class="menu-item selected" tabindex="0">
+                  <span class="menu-cursor">►</span> PROFILE
+                </div>
+                <div class="menu-item" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> ABOUT
+                </div>
+                <div class="menu-item" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> SKILLS
+                </div>
+                <div class="menu-item" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> PROJECTS
+                </div>
+                <div class="menu-item" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> CONTACT
+                </div>
+                <div class="menu-item" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> RETURN
+                </div>
+              </div>
+              <div class="boot-blink" style="margin-top:6px;">PRESS START</div>
+            </div>
+          </div>
+
+          <div class="page" id="page-home">
+            <p class="scr-h1">◀ PROFILE</p>
+            <div class="scr-avatar">
+              [  BRENT  ]<br>
+              [ GOLDSTEIN]<br>
+              [  B-GAMES ]
+            </div>
+            <div class="stat-row"><span>CLASS</span><span class="stat-val">ENGINEER</span></div>
+            <div class="stat-row"><span>ROLE</span><span class="stat-val">GAME DEV</span></div>
+            <div class="stat-row"><span>GUILD</span><span class="stat-val">RPI JAM CLUB</span></div>
+            <div class="stat-row"><span>EXP</span><span class="stat-val">3+ YRS</span></div>
+            <div class="stat-row"><span>SPECIAL</span><span class="stat-val">AI AGENTS</span></div>
+            <div class="stat-row"><span>SCHOOL</span><span class="stat-val">RPI SENIOR</span></div>
+            <hr class="scr-divider"/>
+            <p class="scr-p">Sole proprietor of B-Games since September 2019. Programmer and designer.</p>
+            <div style="text-align:center;margin-top:6px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
+          </div>
+
+          <div class="page" id="page-about">
+            <p class="scr-h1">◀ ABOUT</p>
+            <p class="scr-h2">// B-GAMES</p>
+            <p class="scr-p">B-Games is my game studio. I program and design the games.</p>
+            <hr class="scr-divider"/>
+            <p class="scr-h2">// THE OWNER</p>
+            <p class="scr-p">I'm Brent. I started B-Games in my junior year of high school, in 2019.</p>
+            <p class="scr-p">Built AI agents in Unity/C# with Q-Learning, ML-Agents &amp; Dijkstra heat-map pathfinding. Programmer &amp; designer on Bottled Up.</p>
+            <p class="scr-p">Active member of RPI Game Jam Club with multiple shipped games.</p>
+            <div style="text-align:center;margin-top:6px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
+          </div>
+
+          <div class="page" id="page-skills">
+            <p class="scr-h1">◀ SKILLS</p>
+            <p class="scr-h2">// LANGUAGES</p>
+            <div class="skills-grid">
+              <span class="scr-tag">C</span><span class="scr-tag">C++</span><span class="scr-tag">C#</span><span class="scr-tag">Java</span><span class="scr-tag">JS</span><span class="scr-tag">HTML</span><span class="scr-tag">CSS</span><span class="scr-tag">Haskell</span><span class="scr-tag">MIPS</span><span class="scr-tag">Prolog</span>
+            </div>
+            <p class="scr-h2">// ENGINES</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Unreal 4</span><span class="scr-tag">Godot</span><span class="scr-tag">GM Studio 2</span><span class="scr-tag">Unity/VS</span>
+            </div>
+            <p class="scr-h2">// TOOLS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Git</span><span class="scr-tag">GitHub</span><span class="scr-tag">Perforce</span><span class="scr-tag">Blender</span><span class="scr-tag">Photoshop</span><span class="scr-tag">ImGui</span><span class="scr-tag">JUnit</span><span class="scr-tag">Gauntlet</span>
+            </div>
+            <p class="scr-h2">// PLATFORMS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Windows</span><span class="scr-tag">macOS</span><span class="scr-tag">Linux</span><span class="scr-tag">Ubuntu</span>
+            </div>
+            <div style="text-align:center;margin-top:6px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
+          </div>
+
+          <div class="page" id="page-projects">
+            <p class="scr-h1">◀ PROJECTS</p>
+            <div class="proj-card">
+              <p class="proj-title">★ GAME JAMS</p>
+              <p class="proj-desc">Multiple shipped games w/ RPI Game Jam Club. Speed &amp; creativity under pressure.</p>
+              <a href="https://gorillabman.itch.io/" target="_blank" class="scr-link">→ ITCH.IO</a>
+            </div>
+            <div class="proj-card">
+              <p class="proj-title">★ OPEN SOURCE</p>
+              <p class="proj-desc">Repos spanning Godot, UE4 &amp; custom tools. From engines to experiments.</p>
+              <a href="https://github.com/bman7222" target="_blank" class="scr-link">→ GITHUB</a>
+            </div>
+            <div class="proj-card">
+              <p class="proj-title">★ AI AGENTS</p>
+              <p class="proj-desc">Unity C# agents. Q-Learning, ML-Agents, Dijkstra heat maps, GPT text adventure.</p>
+              <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="scr-link">→ LINKEDIN</a>
+            </div>
+            <div class="proj-card">
+              <p class="proj-title">★ BOTTLED UP</p>
+              <p class="proj-desc">Programmer &amp; designer. Combat, gray-box levels, enemy AI in Unity C#.</p>
+              <a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="scr-link">→ LINKEDIN</a>
+            </div>
+            <div class="proj-card">
+              <p class="proj-title">★ CLIP DECK</p>
+              <p class="proj-desc">Offline iPhone player for language learners. Subtitles, Anki cards with audio and a screenshot, desktop Anki sync. SwiftUI.</p>
+              <a href="https://github.com/bman7222/clip-deck" target="_blank" class="scr-link">→ GITHUB</a>
+            </div>
+            <div style="text-align:center;margin-top:4px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
+          </div>
+
+          <div class="page" id="page-contact">
+            <p class="scr-h1">◀ CONTACT</p>
+            <p class="scr-h2">// EMAIL</p>
+            <p class="scr-p"><a href="mailto:bman7222@icloud.com" class="scr-link">bman7222@icloud.com</a></p>
+            <hr class="scr-divider"/>
+            <p class="scr-h2">// FIND ME</p>
+            <div class="stat-row"><span>GITHUB</span><a href="https://github.com/bman7222" target="_blank" class="scr-link stat-val">→ LINK</a></div>
+            <div class="stat-row"><span>LINKEDIN</span><a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="scr-link stat-val">→ LINK</a></div>
+            <div class="stat-row"><span>ITCH.IO</span><a href="https://gorillabman.itch.io/" target="_blank" class="scr-link stat-val">→ LINK</a></div>
+            <div class="stat-row"><span>RESUME</span><a href="Brent_Goldstein_Resume.pdf" target="_blank" class="scr-link stat-val">→ PDF</a></div>
+            <div style="text-align:center;margin-top:4px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
+          </div>
+
+          <div class="page" id="page-return">
+            <p class="scr-h1">◀ RETURN</p>
+
+            <div style="text-align:center; margin-top:8px;">
+              <div class="scr-h2">Return Home?</div>
+
+              <div style="margin-top:12px; width:100%;">
+                <div class="menu-item return-option selected" data-return-index="0" tabindex="0">
+                  <span class="menu-cursor">►</span> YES
+                </div>
+                <div class="menu-item return-option" data-return-index="1" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> NO
+                </div>
+              </div>
+
+              <div style="margin-top:12px; font-size:.9rem; color:rgba(48,98,48,.9);">
+                Press A or START to confirm · B to cancel
+              </div>
+            </div>
+          </div>
+
+</div>
+      </div>
+    </div>
+
+    <div class="gb-brand">B-Games <span>GAME BRENT</span>™</div>
+  </div>
+
+  <div class="gb-controls">
+    <div class="dpad" id="dpad">
+      <div class="dpad-h" id="dpadH"></div>
+      <div class="dpad-v" id="dpadV"></div>
+      <div class="dpad-center"></div>
+      <div class="dpad-arrow up"></div>
+      <div class="dpad-arrow dn"></div>
+      <div class="dpad-arrow lt"></div>
+      <div class="dpad-arrow rt"></div>
+    </div>
+    <div class="gb-mid-buttons">
+      <div class="gb-sel-start">
+        <div class="ss-btn-wrap">
+          <div class="ss-btn" id="btnSelect" role="button" tabindex="0" aria-label="Select"></div>
+          <span class="ss-label">SELECT</span>
+        </div>
+        <div class="ss-btn-wrap">
+          <div class="ss-btn" id="btnStart" role="button" tabindex="0" aria-label="Start"></div>
+          <span class="ss-label">START</span>
+        </div>
+      </div>
+    </div>
+    <div class="ab-buttons">
+      <div class="ab-btn btn-b" id="btnB" role="button" tabindex="0" aria-label="B button">B</div>
+      <div class="ab-btn btn-a" id="btnA" role="button" tabindex="0" aria-label="A button">A</div>
+      <div class="ab-labels">
+        <span class="ab-label">B</span>
+        <span class="ab-label">A</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gb-speaker" aria-hidden="true">
+    <div class="speaker-col"><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div></div>
+    <div class="speaker-col"><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div></div>
+    <div class="speaker-col"><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div></div>
+    <div class="speaker-col"><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div></div>
+    <div class="speaker-col"><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div></div>
+  </div>
+
+  <div class="gb-bottom-details">
+    <span class="gb-phones-label">◁ B SOUND</span>
+    <span class="gb-model">MODEL NO. DMG-BG-01 ©2026</span>
+    <span class="gb-phones-label">VOL ▷</span>
+  </div>
+</div>
+
+<p class="nav-hint">▲▼=NAVIGATE · A=SELECT · B=BACK · START=MENU</p>
+
+<script>
+const menuItems=['home','about','skills','projects','contact','return'];
+let currentPage='menu', menuIndex=0;
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+name);
+  if(el){el.classList.add('active');currentPage=name;}
+  document.getElementById('screenContent').scrollTop=0;
+  updateCursors();
+  if (name === 'return') {
+    returnIndex = RETURN_YES;
+    updateReturnCursors();
+  }
+}
+
+function updateCursors(){
+  document.querySelectorAll('.menu-item').forEach((el,i)=>{
+    const c=el.querySelector('.menu-cursor');
+    if(i===menuIndex){c.style.opacity='1';el.classList.add('selected');}
+    else{c.style.opacity='0';el.classList.remove('selected');}
+  });
+}
+
+const SCROLL_STEP = 48;
+const SCROLL_TOLERANCE = 2;
+
+function handleScrollDown() {
+  const sc = document.getElementById('screenContent');
+  if (!sc) return;
+
+  if (currentPage === 'menu') return;
+
+  const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - SCROLL_TOLERANCE;
+
+  if (atBottom) {
+    sc.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    sc.scrollBy({ top: SCROLL_STEP, behavior: 'smooth' });
+  }
+}
+
+function handleScrollUp() {
+  const sc = document.getElementById('screenContent');
+  if (!sc) return;
+
+  if (currentPage === 'menu') return;
+
+  const atTop = sc.scrollTop <= SCROLL_TOLERANCE;
+
+  if (atTop) {
+    const bottom = Math.max(sc.scrollHeight - sc.clientHeight, 0);
+    sc.scrollTo({ top: bottom, behavior: 'smooth' });
+  } else {
+    sc.scrollBy({ top: -SCROLL_STEP, behavior: 'smooth' });
+  }
+}
+
+const RETURN_YES = 0;
+let returnIndex = RETURN_YES;
+
+function updateReturnCursors() {
+  const opts = Array.from(document.querySelectorAll('.return-option'));
+  opts.forEach((el, i) => {
+    const cursor = el.querySelector('.menu-cursor');
+    if (i === returnIndex) {
+      el.classList.add('selected');
+      if (cursor) cursor.style.opacity = '1';
+      el.scrollIntoView({ block: 'nearest' });
+    } else {
+      el.classList.remove('selected');
+      if (cursor) cursor.style.opacity = '0';
+    }
+  });
+}
+
+function navDown() {
+  if (currentPage === 'menu') {
+    if (!Array.isArray(menuItems) || menuItems.length === 0) return;
+    menuIndex = (menuIndex + 1) % menuItems.length;
+    updateCursors();
+    return;
+  } else if (currentPage === 'return') {
+    returnIndex = (returnIndex + 1) % 2;
+    updateReturnCursors();
+    return;
+  } else {
+    handleScrollDown();
+    return;
+  }
+}
+
+function navUp() {
+  if (currentPage === 'menu') {
+    if (!Array.isArray(menuItems) || menuItems.length === 0) return;
+    menuIndex = (menuIndex - 1 + menuItems.length) % menuItems.length;
+    updateCursors();
+    return;
+  } else if (currentPage === 'return') {
+    returnIndex = (returnIndex - 1 + 2) % 2;
+    updateReturnCursors();
+    return;
+  } else {
+    handleScrollUp();
+    return;
+  }
+}
+
+function handleA() {
+  if (currentPage === 'return') {
+    if (returnIndex === RETURN_YES) {
+      window.location.href = 'index.html';
+    } else {
+      showPage('menu');
+    }
+    return;
+  }
+
+  if (currentPage === 'menu') showPage(menuItems[menuIndex]);
+}
+
+function handleB() {
+  if (currentPage === 'return') {
+    showPage('menu');
+    return;
+  }
+
+  if (currentPage !== 'menu') showPage('menu');
+}
+
+function handleSelect() {
+  const sc = document.getElementById('screenContent');
+
+  if (currentPage === 'return') {
+    returnIndex = (returnIndex + 1) % 2;
+    updateReturnCursors();
+    return;
+  }
+
+  if (currentPage === 'menu') {
+    if (!Array.isArray(menuItems) || menuItems.length === 0) return;
+    menuIndex = (menuIndex + 1) % menuItems.length;
+    updateCursors();
+    return;
+  }
+
+  handleScrollDown();
+}
+
+function handleStart() {
+  if (currentPage === 'return') {
+    if (returnIndex === RETURN_YES) {
+      window.location.href = 'index.html';
+    } else {
+      showPage('menu');
+    }
+    return;
+  }
+
+  if (currentPage === 'menu') {
+    showPage(menuItems[menuIndex]);
+  } else {
+    showPage('menu');
+    return;
+  }
+}
+
+document.getElementById('btnA').addEventListener('click',handleA);
+document.getElementById('btnB').addEventListener('click',handleB);
+document.getElementById('btnStart').addEventListener('click',handleStart);
+document.getElementById('btnSelect').addEventListener('click',handleSelect);
+
+document.getElementById('dpadV').addEventListener('click',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  e.clientY-r.top < r.height/2 ? navUp() : navDown();
+});
+document.getElementById('dpadH').addEventListener('click',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  e.clientX-r.left > r.width/2 ? handleA() : handleB();
+});
+
+document.querySelectorAll('.menu-item').forEach((el,i)=>{
+  el.addEventListener('click',()=>{menuIndex=i;showPage(menuItems[i]);});
+});
+
+// A touchstart listener makes iOS Safari apply :active styles.
+document.addEventListener('touchstart',()=>{},{passive:true});
+
+document.addEventListener('keydown',e=>{
+  const map={ArrowDown:navDown,ArrowUp:navUp,Enter:handleA,z:handleA,Z:handleA,x:handleB,X:handleB,' ':handleStart,Escape:handleStart};
+  if(map[e.key]){map[e.key]();if(e.key===' ')e.preventDefault();}
+});
+
+updateCursors();
+</script>
+</body>
+</html>
