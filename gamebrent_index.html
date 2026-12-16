@@ -34,6 +34,17 @@
   --pixel:'Press Start 2P',monospace;
   --vt:'VT323',monospace;
 }
+.home-bar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  height:44px;
+  background:#000;
+  border-bottom:2px solid var(--gb-screen-bg);
+  color:var(--gb-screen-bg);
+  font-family:var(--pixel);font-size:var(--fs-m);
+  text-decoration:none;letter-spacing:.08em;
+}
+.home-bar:hover,.home-bar:focus-visible{background:var(--gb-screen-bg);color:#000;outline:none;}
 html,body{
   min-height:100%;
   background:#1a1a2e;
@@ -43,11 +54,12 @@ html,body{
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:2rem 1rem 4rem;
+  padding:calc(44px + 1.5rem) 1rem 4rem;
   font-family:var(--pixel);
   color-scheme: light;
   forced-color-adjust: none
 }
+html{padding:0;}
 .page-title{
   color:#9bbc0f;
   font-size:.55rem;
@@ -322,6 +334,7 @@ html,body{
 </style>
 </head>
 <body>
+<a href="index.html" class="home-bar">&lt; B-GAMES HOME</a>
 
 <p class="page-title">★ B-Games Portfolio ★</p>
 
@@ -377,8 +390,8 @@ html,body{
             <div class="stat-row"><span>ROLE</span><span class="stat-val">GAME DEV</span></div>
             <div class="stat-row"><span>GUILD</span><span class="stat-val">RPI JAM CLUB</span></div>
             <div class="stat-row"><span>EXP</span><span class="stat-val">3+ YRS</span></div>
-            <div class="stat-row"><span>SPECIAL</span><span class="stat-val">AI AGENTS</span></div>
-            <div class="stat-row"><span>SCHOOL</span><span class="stat-val">RPI SENIOR</span></div>
+            <div class="stat-row"><span>SPECIAL</span><span class="stat-val">GAME PROGRAMMING,<br>AI AGENTS,<br>MACHINE LEARNING ALGORITHMS</span></div>
+            <div class="stat-row"><span>SCHOOL</span><span class="stat-val">RPI</span></div>
             <hr class="scr-divider"/>
             <p class="scr-p">Sole proprietor of B-Games since September 2019. Programmer and designer.</p>
             <div style="text-align:center;margin-top:6px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
@@ -725,9 +738,19 @@ document.querySelectorAll('.menu-item').forEach((el,i)=>{
 // A touchstart listener makes iOS Safari apply :active styles.
 document.addEventListener('touchstart',()=>{},{passive:true});
 
+const KEY_MAP={
+  ArrowDown:navDown,s:navDown,S:navDown,
+  ArrowUp:navUp,w:navUp,W:navUp,
+  Enter:handleA,z:handleA,Z:handleA,
+  x:handleB,X:handleB,
+  ' ':handleStart,Escape:handleStart
+};
+const PAGE_KEYS=new Set(['ArrowDown','ArrowUp',' ']);
 document.addEventListener('keydown',e=>{
-  const map={ArrowDown:navDown,ArrowUp:navUp,Enter:handleA,z:handleA,Z:handleA,x:handleB,X:handleB,' ':handleStart,Escape:handleStart};
-  if(map[e.key]){map[e.key]();if(e.key===' ')e.preventDefault();}
+  const action=KEY_MAP[e.key];
+  if(!action)return;
+  if(PAGE_KEYS.has(e.key)||'wsWS'.includes(e.key))e.preventDefault();
+  action();
 });
 
 updateCursors();
