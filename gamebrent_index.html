@@ -302,8 +302,9 @@ html{padding:0;}
   right:0;
 }
 .btn-b:active,.btn-a:active{box-shadow:inset 2px 2px 4px rgba(0,0,0,.5),inset -1px -1px 2px rgba(255,255,255,.1),0 1px 3px rgba(0,0,0,.4);}
-.ab-labels{position:absolute;bottom:-14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 2px;}
-.ab-label{font-family:var(--pixel);font-size:var(--fs-s);color:var(--gb-label);}
+.ab-label{position:absolute;width:calc(var(--w)*.0778);text-align:center;font-family:var(--pixel);font-size:var(--fs-s);color:var(--gb-label);}
+.ab-label-b{left:0;top:calc(var(--w)*.2 + 7px);}
+.ab-label-a{right:0;top:calc(var(--w)*.0778 + 7px);}
 .gb-speaker{
   margin:18px 20px 0;
   display:flex;justify-content:flex-end;
@@ -526,10 +527,8 @@ html{padding:0;}
     <div class="ab-buttons">
       <div class="ab-btn btn-b" id="btnB" role="button" tabindex="0" aria-label="B button">B</div>
       <div class="ab-btn btn-a" id="btnA" role="button" tabindex="0" aria-label="A button">A</div>
-      <div class="ab-labels">
-        <span class="ab-label">B</span>
-        <span class="ab-label">A</span>
-      </div>
+      <span class="ab-label ab-label-b">B</span>
+      <span class="ab-label ab-label-a">A</span>
     </div>
   </div>
 
