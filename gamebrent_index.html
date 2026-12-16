@@ -228,8 +228,8 @@ html{padding:0;}
 .proj-title{font-family:var(--pixel);font-size:var(--fs-m);margin-bottom:4px;}
 .proj-desc{font-size:.85rem;}
 .game-card{display:grid;grid-template-columns:84px 1fr;column-gap:6px;align-content:start;align-items:start;border:2px solid var(--gb-screen-dark);padding:3px;margin-bottom:6px;border-radius:2px;color:var(--gb-screen-dark);text-decoration:none;}
-.game-card:hover,.game-card:focus-visible{background:var(--gb-screen-dark);color:var(--gb-screen-lightest);outline:none;}
-.game-card:hover .scr-tag,.game-card:focus-visible .scr-tag{border-color:var(--gb-screen-lightest);}
+.game-card:hover,.game-card:focus-visible,.game-card.selected{background:var(--gb-screen-dark);color:var(--gb-screen-lightest);outline:none;}
+.game-card:hover .scr-tag,.game-card:focus-visible .scr-tag,.game-card.selected .scr-tag{border-color:var(--gb-screen-lightest);}
 .game-card img{grid-row:span 3;display:block;width:100%;height:auto;aspect-ratio:315/250;background:var(--gb-screen-dark);}
 .game-card .scr-tag{justify-self:start;margin:2px 0 0;}
 .game-title{display:block;font-family:var(--pixel);font-size:var(--fs-m);line-height:1.5;overflow-wrap:anywhere;}
@@ -364,7 +364,10 @@ html{padding:0;}
               </div>
               <div style="margin-top:6px;width:100%;">
                 <div class="menu-item selected" tabindex="0">
-                  <span class="menu-cursor">►</span> PROFILE
+                  <span class="menu-cursor">►</span> GAMES
+                </div>
+                <div class="menu-item" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> PROFILE
                 </div>
                 <div class="menu-item" tabindex="0">
                   <span class="menu-cursor" style="opacity:0">►</span> ABOUT
@@ -374,9 +377,6 @@ html{padding:0;}
                 </div>
                 <div class="menu-item" tabindex="0">
                   <span class="menu-cursor" style="opacity:0">►</span> PROJECTS
-                </div>
-                <div class="menu-item" tabindex="0">
-                  <span class="menu-cursor" style="opacity:0">►</span> GAMES
                 </div>
                 <div class="menu-item" tabindex="0">
                   <span class="menu-cursor" style="opacity:0">►</span> CONTACT
@@ -472,6 +472,7 @@ html{padding:0;}
 
           <div class="page" id="page-games">
             <p class="scr-h1">◀ GAMES</p>
+            <p class="scr-p">▲▼ PICK · A: PLAY ON ITCH.IO</p>
             <a class="game-card" href="https://gorillabman.itch.io/blackout" target="_blank" rel="noopener">
               <img src="images/games/blackout.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
               <span class="game-title">Blackout</span>
@@ -656,10 +657,11 @@ html{padding:0;}
 <p class="nav-hint">▲▼=NAVIGATE · A=SELECT · B=BACK · START=MENU</p>
 
 <script>
-const menuItems=['home','about','skills','projects','games','contact','return'];
+const menuItems=['games','home','about','skills','projects','contact','return'];
 let currentPage='menu', menuIndex=0;
 
 function showPage(name){
+  document.activeElement.blur();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById('page-'+name);
   if(el){el.classList.add('active');currentPage=name;}
@@ -669,6 +671,28 @@ function showPage(name){
     returnIndex = RETURN_YES;
     updateReturnCursors();
   }
+  if (name === 'games') {
+    gameIndex = 0;
+    updateGameCursor();
+  }
+}
+
+const gameCards = document.querySelectorAll('#page-games .game-card');
+let gameIndex = 0;
+
+function updateGameCursor() {
+  gameCards.forEach((el, i) => el.classList.toggle('selected', i === gameIndex));
+  if (gameIndex === 0) document.getElementById('screenContent').scrollTop = 0;
+  else gameCards[gameIndex].scrollIntoView({ block: 'nearest' });
+}
+
+function moveGame(step) {
+  gameIndex = (gameIndex + step + gameCards.length) % gameCards.length;
+  updateGameCursor();
+}
+
+function openGame() {
+  window.open(gameCards[gameIndex].href, '_blank', 'noopener');
 }
 
 function updateCursors(){
@@ -741,6 +765,9 @@ function navDown() {
     returnIndex = (returnIndex + 1) % 2;
     updateReturnCursors();
     return;
+  } else if (currentPage === 'games') {
+    moveGame(1);
+    return;
   } else {
     handleScrollDown();
     return;
@@ -757,6 +784,9 @@ function navUp() {
     returnIndex = (returnIndex - 1 + 2) % 2;
     updateReturnCursors();
     return;
+  } else if (currentPage === 'games') {
+    moveGame(-1);
+    return;
   } else {
     handleScrollUp();
     return;
@@ -770,6 +800,11 @@ function handleA() {
     } else {
       showPage('menu');
     }
+    return;
+  }
+
+  if (currentPage === 'games') {
+    openGame();
     return;
   }
 
@@ -798,6 +833,11 @@ function handleSelect() {
     if (!Array.isArray(menuItems) || menuItems.length === 0) return;
     menuIndex = (menuIndex + 1) % menuItems.length;
     updateCursors();
+    return;
+  }
+
+  if (currentPage === 'games') {
+    moveGame(1);
     return;
   }
 
@@ -854,6 +894,7 @@ const PAGE_KEYS=new Set(['ArrowDown','ArrowUp',' ']);
 document.addEventListener('keydown',e=>{
   const action=KEY_MAP[e.key];
   if(!action)return;
+  if(e.key==='Enter'&&e.target.closest('a'))return;
   if(PAGE_KEYS.has(e.key)||'wsWS'.includes(e.key))e.preventDefault();
   action();
 });
