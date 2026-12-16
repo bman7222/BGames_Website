@@ -35,13 +35,13 @@
   --vt:'VT323',monospace;
 }
 .home-bar{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:center;
-  height:44px;
+  position:fixed;top:.75rem;left:.75rem;z-index:100;
+  display:flex;align-items:center;
+  min-height:32px;padding:0 .7rem;
   background:#000;
-  border-bottom:2px solid var(--gb-screen-bg);
+  border:1px solid var(--gb-screen-dark);border-radius:6px;
   color:var(--gb-screen-bg);
-  font-family:var(--pixel);font-size:var(--fs-m);
+  font-family:var(--pixel);font-size:var(--fs-s);
   text-decoration:none;letter-spacing:.08em;
 }
 .home-bar:hover,.home-bar:focus-visible{background:var(--gb-screen-bg);color:#000;outline:none;}
@@ -54,7 +54,7 @@ html,body{
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:calc(44px + 1.5rem) 1rem 4rem;
+  padding:3.5rem 1rem 4rem;
   font-family:var(--pixel);
   color-scheme: light;
   forced-color-adjust: none
@@ -334,7 +334,7 @@ html{padding:0;}
 </style>
 </head>
 <body>
-<a href="index.html" class="home-bar">&lt; B-GAMES HOME</a>
+<a href="index.html" class="home-bar">&lt; HOME</a>
 
 <p class="page-title">★ B-Games Portfolio ★</p>
 
