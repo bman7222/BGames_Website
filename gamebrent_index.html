@@ -227,6 +227,13 @@ html{padding:0;}
 }
 .proj-title{font-family:var(--pixel);font-size:var(--fs-m);margin-bottom:4px;}
 .proj-desc{font-size:.85rem;}
+.game-card{display:grid;grid-template-columns:84px 1fr;column-gap:6px;align-content:start;align-items:start;border:2px solid var(--gb-screen-dark);padding:3px;margin-bottom:6px;border-radius:2px;color:var(--gb-screen-dark);text-decoration:none;}
+.game-card:hover,.game-card:focus-visible,.game-card.selected{background:var(--gb-screen-dark);color:var(--gb-screen-lightest);outline:none;}
+.game-card:hover .scr-tag,.game-card:focus-visible .scr-tag,.game-card.selected .scr-tag{border-color:var(--gb-screen-lightest);}
+.game-card img{grid-row:span 3;display:block;width:100%;height:auto;aspect-ratio:315/250;background:var(--gb-screen-dark);}
+.game-card .scr-tag{justify-self:start;margin:2px 0 0;}
+.game-title{display:block;font-family:var(--pixel);font-size:var(--fs-m);line-height:1.5;overflow-wrap:anywhere;}
+.game-desc{display:block;grid-column:1/-1;font-size:.85rem;line-height:1.2;margin-top:3px;}
 .skills-grid{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
 .gb-brand{
   text-align:center;margin-top:10px;
@@ -358,7 +365,10 @@ html{padding:0;}
               </div>
               <div style="margin-top:6px;width:100%;">
                 <div class="menu-item selected" tabindex="0">
-                  <span class="menu-cursor">►</span> PROFILE
+                  <span class="menu-cursor">►</span> GAMES
+                </div>
+                <div class="menu-item" tabindex="0">
+                  <span class="menu-cursor" style="opacity:0">►</span> PROFILE
                 </div>
                 <div class="menu-item" tabindex="0">
                   <span class="menu-cursor" style="opacity:0">►</span> ABOUT
@@ -461,6 +471,102 @@ html{padding:0;}
             <div style="text-align:center;margin-top:4px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
           </div>
 
+          <div class="page" id="page-games">
+            <p class="scr-h1">◀ GAMES</p>
+            <p class="scr-p">▲▼ PICK · A: PLAY ON ITCH.IO</p>
+            <a class="game-card" href="https://gorillabman.itch.io/blackout" target="_blank" rel="noopener">
+              <img src="images/games/blackout.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Blackout</span>
+              <span class="scr-tag">ADVENTURE</span>
+            </a>
+            <a class="game-card" href="https://rainyelephant.itch.io/barrel-man-odyssey" target="_blank" rel="noopener">
+              <img src="images/games/barrel-man-odyssey.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Barrel Man: Odyssey</span>
+              <span class="scr-tag">PLATFORMER</span>
+              <span class="game-desc">Roll around as Diogenes in a difficult retro barrel game!</span>
+            </a>
+            <a class="game-card" href="https://aiyujellies.itch.io/bottled-up" target="_blank" rel="noopener">
+              <img src="images/games/bottled-up.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Bottled Up</span>
+              <span class="scr-tag">ACTION</span>
+              <span class="game-desc">Become a magical girl and fight inner demons!</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/rgb" target="_blank" rel="noopener">
+              <img src="images/games/risky-gattling-battle.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">RISKY GATTTLING BATTLE</span>
+              <span class="game-desc">Shoot enemies of different colors, but you can&#x27;t see the color of the enemies you can shoot!</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/fait-accompli" target="_blank" rel="noopener">
+              <img src="images/games/fait-accompli.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">fAIt accompli</span>
+              <span class="scr-tag">ACTION</span>
+              <span class="game-desc">Fight an evil AI to prove humanity still has a purpose!</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/lifes-layers" target="_blank" rel="noopener">
+              <img src="images/games/lifes-layers.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Life&#x27;s Layers</span>
+              <span class="scr-tag">PUZZLE</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/meanest-man-on-campus" target="_blank" rel="noopener">
+              <img src="images/games/meanest-man-on-campus.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Meanest Man on Campus</span>
+              <span class="scr-tag">SIMULATION</span>
+              <span class="game-desc">Become the WORST candidate by terrorizing students in this reverse election simulator!</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/variable-guardian" target="_blank" rel="noopener">
+              <img src="images/games/variable-guardian.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Variable Guardian</span>
+              <span class="scr-tag">STRATEGY</span>
+              <span class="game-desc">Fight mechs in this strategy game about reading emotions!</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/qlearning" target="_blank" rel="noopener">
+              <img src="images/games/qlearning.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">QLearning</span>
+              <span class="scr-tag">AI</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/flocking" target="_blank" rel="noopener">
+              <img src="images/games/flocking-brent-goldstein.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Flocking</span>
+              <span class="scr-tag">AI</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/obstacleavoidance-brentgoldstein" target="_blank" rel="noopener">
+              <img src="images/games/obstacleavoidance-brent-goldstein.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Obstacle Avoidance</span>
+              <span class="scr-tag">AI</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/singleagentmovement-brentgoldstein" target="_blank" rel="noopener">
+              <img src="images/games/singleagentmovement-brent-goldstein.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Single Agent Movement</span>
+              <span class="scr-tag">AI</span>
+            </a>
+            <a class="game-card" href="https://witherk.itch.io/jiangshi-jump" target="_blank" rel="noopener">
+              <img src="images/games/jiangshi-jump.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Jiangshi Jump</span>
+              <span class="scr-tag">PLATFORMER</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/punkys-playhouse-jump" target="_blank" rel="noopener">
+              <img src="images/games/punkys-playhouse-jump.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Punky&#x27;s Playhouse Jump</span>
+            </a>
+            <a class="game-card" href="https://chemist02.itch.io/time-well-spent" target="_blank" rel="noopener">
+              <img src="images/games/time-well-spent.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Time Well Spent</span>
+              <span class="scr-tag">PUZZLE</span>
+              <span class="game-desc">Work for the grim reaper to buy yourself some more time.</span>
+            </a>
+            <a class="game-card" href="https://pixeltaku.itch.io/under-the-influencer" target="_blank" rel="noopener">
+              <img src="images/games/under-the-influencer.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Under the Influencer</span>
+              <span class="game-desc">Competitive Cancel Culture Card Game Action!</span>
+            </a>
+            <a class="game-card" href="https://gorillabman.itch.io/creep-dodger-re-creep" target="_blank" rel="noopener">
+              <img src="images/games/creep-dodger-re-creep.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
+              <span class="game-title">Creep Dodger: Re-Creep</span>
+              <span class="scr-tag">ACTION</span>
+            </a>
+            <div style="text-align:center;margin-top:4px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
+          </div>
+
           <div class="page" id="page-contact">
             <p class="scr-h1">◀ CONTACT</p>
             <p class="scr-h2">// EMAIL</p>
@@ -550,10 +656,11 @@ html{padding:0;}
 <p class="nav-hint">▲▼=NAVIGATE · A=SELECT · B=BACK · START=MENU</p>
 
 <script>
-const menuItems=['home','about','skills','projects','contact','return'];
+const menuItems=['games','home','about','skills','projects','contact','return'];
 let currentPage='menu', menuIndex=0;
 
 function showPage(name){
+  document.activeElement.blur();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById('page-'+name);
   if(el){el.classList.add('active');currentPage=name;}
@@ -563,6 +670,28 @@ function showPage(name){
     returnIndex = RETURN_YES;
     updateReturnCursors();
   }
+  if (name === 'games') {
+    gameIndex = 0;
+    updateGameCursor();
+  }
+}
+
+const gameCards = document.querySelectorAll('#page-games .game-card');
+let gameIndex = 0;
+
+function updateGameCursor() {
+  gameCards.forEach((el, i) => el.classList.toggle('selected', i === gameIndex));
+  if (gameIndex === 0) document.getElementById('screenContent').scrollTop = 0;
+  else gameCards[gameIndex].scrollIntoView({ block: 'nearest' });
+}
+
+function moveGame(step) {
+  gameIndex = (gameIndex + step + gameCards.length) % gameCards.length;
+  updateGameCursor();
+}
+
+function openGame() {
+  window.open(gameCards[gameIndex].href, '_blank', 'noopener');
 }
 
 function updateCursors(){
@@ -635,6 +764,9 @@ function navDown() {
     returnIndex = (returnIndex + 1) % 2;
     updateReturnCursors();
     return;
+  } else if (currentPage === 'games') {
+    moveGame(1);
+    return;
   } else {
     handleScrollDown();
     return;
@@ -651,6 +783,9 @@ function navUp() {
     returnIndex = (returnIndex - 1 + 2) % 2;
     updateReturnCursors();
     return;
+  } else if (currentPage === 'games') {
+    moveGame(-1);
+    return;
   } else {
     handleScrollUp();
     return;
@@ -664,6 +799,11 @@ function handleA() {
     } else {
       showPage('menu');
     }
+    return;
+  }
+
+  if (currentPage === 'games') {
+    openGame();
     return;
   }
 
@@ -692,6 +832,11 @@ function handleSelect() {
     if (!Array.isArray(menuItems) || menuItems.length === 0) return;
     menuIndex = (menuIndex + 1) % menuItems.length;
     updateCursors();
+    return;
+  }
+
+  if (currentPage === 'games') {
+    moveGame(1);
     return;
   }
 
@@ -748,6 +893,7 @@ const PAGE_KEYS=new Set(['ArrowDown','ArrowUp',' ']);
 document.addEventListener('keydown',e=>{
   const action=KEY_MAP[e.key];
   if(!action)return;
+  if(e.key==='Enter'&&e.target.closest('a'))return;
   if(PAGE_KEYS.has(e.key)||'wsWS'.includes(e.key))e.preventDefault();
   action();
 });
