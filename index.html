@@ -545,6 +545,8 @@
       font-size: 3rem; color: var(--green);
     }
 
+    .card__img--cover { object-position: top; }
+
     .card__body { padding: 1.5rem; }
     .card__body h3 {
       font-size: 1.15rem; font-weight: 700;
@@ -558,6 +560,7 @@
       color: var(--green); margin-top: 1rem;
       transition: transform .15s var(--ease), opacity .15s var(--ease);
     }
+    .card__link + .card__link { margin-left: 1.2rem; }
     .card__link .icon { transition: transform .2s var(--ease); }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -753,6 +756,7 @@
           <h3>B-Games</h3>
           <p>B-Games makes games and software, many of them built in game jams.</p>
           <p>B-Games is a sole proprietorship founded by Brent Maxwell Goldstein. Projects and game jams are viewable on <a href="https://github.com/bman7222" target="_blank">GitHub</a> and <a href="https://gorillabman.itch.io/" target="_blank">Itch.io</a>.</p>
+          <p>My latest game is <strong>Heatmap</strong>, a top-down stealth game I made solo in Unity and C#. It began as a college demo of a Dijkstra heat map, a grid that knows how many steps every square is from you. Now it has three modes, a boss fight, and 30 connected rooms. Guards who lose sight of you guess where you ran and split up to search. In a test with 100 enemies, I raised the average frame rate from 64 to 138+ FPS. <a href="https://gorillabman.itch.io/dijkstra-heatmap" target="_blank" rel="noopener">Play Heatmap</a> or <a href="https://youtu.be/xDMAnyWOOzQ" target="_blank" rel="noopener">watch the trailer</a>.</p>
 
           <h3>Hi, I'm Brent</h3>
           <p>I created B-Games in September 2019 during my junior year of high school and have been building ever since. I'm a machine learning engineer and data scientist with a background in algorithms, data structures, and software engineering.</p>
@@ -781,14 +785,15 @@
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">JavaScript</span>
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">TypeScript</span>
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">SQL</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Swift</span>
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">HTML/CSS</span>
-            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Flutterflow</span>
+            <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">FlutterFlow</span>
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">MIPS</span>
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Haskell</span>
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Scheme</span>
             <span class="skill-tag" role="listitem" data-category="Programming Language" title="Programming Language">Prolog</span>
         
-            <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Unreal Engine 4</span>
+            <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Unreal Engine 4/5</span>
             <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Godot</span>
             <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Game Maker Studio 2</span>
             <span class="skill-tag" role="listitem" data-category="Game Engine" title="Game Engine">Unity / VS</span>
@@ -813,20 +818,25 @@
             <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">SageMaker</span>
             <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Azure</span>
             <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">GCP</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">EKS</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">S3</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">IAM</span>
             <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Databricks</span>
             <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Unity Catalog</span>
-            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Mlflow</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">MLflow</span>
             <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Arize</span>
             <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">Fiddler</span>
+            <span class="skill-tag" role="listitem" data-category="Cloud" title="Cloud & MLOps">OpenTelemetry</span>
         
             <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Docker</span>
             <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Kubernetes</span>
             <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Helm</span>
-            <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">kubectl</span>
+            <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Kubectl</span>
             <span class="skill-tag" role="listitem" data-category="Containers" title="Containers & Orchestration">Terraform</span>
         
             <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">Jenkins</span>
             <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">CI/CD pipelines</span>
+            <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">GitHub Actions</span>
             <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">Automated testing</span>
             <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">Gauntlet</span>
             <span class="skill-tag" role="listitem" data-category="CI/CD" title="CI/CD & Automation">JUnit</span>
@@ -839,19 +849,23 @@
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">TensorFlow</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Scikit-learn</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">NLP</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Q-Learning</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Unity ML-Agents</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Embedding Models</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Vector Indexing</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Flask</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">REST APIs</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">gRPC</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">HTTP/2</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Postman</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">OpenAI</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Anthropic Claude</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Strands Agents</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">ADK Agents</span>
-            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Langchain</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">LangChain</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Model Registry</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">MCP Tools/Skills</span>
-            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">WEBEX API integration</span>
+            <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">Webex API Integration</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">RAG (Retrieval-Augmented Generation)</span>
             <span class="skill-tag" role="listitem" data-category="ML Data" title="Machine Learning & Frameworks">AI Guardrails</span>
 
@@ -890,6 +904,15 @@
       </p>
 
       <div class="cards">
+        <div class="card">
+          <img class="card__img card__img--cover" src="images/games/dijkstra-heatmap.webp" alt="Heatmap cover: guards close in on the player across a glowing grid of numbers" width="630" height="500" loading="lazy" decoding="async" />
+          <div class="card__body">
+            <h3>Dijkstra Heatmap</h3>
+            <p>Solo stealth game in Unity and C#. One Dijkstra heat map guides up to 100 enemies at once, and guards predict where you ran and split up to search. Three modes, a boss fight, 30 connected rooms, and levels you can edit as text files.</p>
+            <a href="https://gorillabman.itch.io/dijkstra-heatmap" target="_blank" rel="noopener" class="card__link">Play on Itch.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            <a href="https://youtu.be/xDMAnyWOOzQ" target="_blank" rel="noopener" class="card__link">Watch trailer <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </div>
         <div class="card">
           <div class="card__img"><svg class="icon" aria-hidden="true"><use href="#film"/></svg></div>
           <div class="card__body">

@@ -228,7 +228,8 @@ html{padding:0;}
 .proj-title{font-family:var(--pixel);font-size:var(--fs-m);margin-bottom:4px;}
 .proj-desc{font-size:.85rem;}
 .game-card{display:grid;grid-template-columns:84px 1fr;column-gap:6px;align-content:start;align-items:start;border:2px solid var(--gb-screen-dark);padding:3px;margin-bottom:6px;border-radius:2px;color:var(--gb-screen-dark);text-decoration:none;}
-.game-card:hover,.game-card:focus-visible,.game-card.selected{background:var(--gb-screen-dark);color:var(--gb-screen-lightest);outline:none;}
+.contact-row{display:block;border:2px solid var(--gb-screen-dark);padding:5px 8px;margin-bottom:6px;border-radius:2px;color:var(--gb-screen-dark);text-decoration:none;}
+:is(.game-card,.contact-row):is(:hover,:focus-visible,.selected){background:var(--gb-screen-dark);color:var(--gb-screen-lightest);outline:none;}
 .game-card:hover .scr-tag,.game-card:focus-visible .scr-tag,.game-card.selected .scr-tag{border-color:var(--gb-screen-lightest);}
 .game-card img{grid-row:span 3;display:block;width:100%;height:auto;aspect-ratio:315/250;background:var(--gb-screen-dark);}
 .game-card .scr-tag{justify-self:start;margin:2px 0 0;}
@@ -415,8 +416,15 @@ html{padding:0;}
             <hr class="scr-divider"/>
             <p class="scr-h2">// THE OWNER</p>
             <p class="scr-p">I'm Brent. I started B-Games in my junior year of high school, in 2019.</p>
-            <p class="scr-p">Built AI agents in Unity/C# with Q-Learning, ML-Agents &amp; Dijkstra heat-map pathfinding. Programmer &amp; designer on Bottled Up.</p>
-            <p class="scr-p">Active member of RPI Game Jam Club with multiple shipped games.</p>
+            <p class="scr-p">Software Engineer at ADP. I joined in July 2024 as an Associate Machine Learning Engineer and Data Scientist, and I build AI agent and ML platform tools.</p>
+            <hr class="scr-divider"/>
+            <p class="scr-h2">// NOW</p>
+            <p class="scr-p">HEATMAP: my solo stealth game in Unity/C#. Three modes, a boss, 30 rooms, and guards that hunt with a Dijkstra heat map.</p>
+            <p class="scr-p">CLIP DECK: my open-source iOS app that turns TV episodes into Anki cards.</p>
+            <hr class="scr-divider"/>
+            <p class="scr-h2">// TRAINING</p>
+            <p class="scr-p">RPI, class of 2024. B.S. in Computer Science and Games &amp; Simulation Arts and Sciences. Shipped multiple games with the RPI Game Jam Club.</p>
+            <p class="scr-p">Machine Learning Specialization, DeepLearning.AI and Stanford Online, December 2026.</p>
             <div style="text-align:center;margin-top:6px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
           </div>
 
@@ -424,19 +432,51 @@ html{padding:0;}
             <p class="scr-h1">◀ SKILLS</p>
             <p class="scr-h2">// LANGUAGES</p>
             <div class="skills-grid">
-              <span class="scr-tag">C</span><span class="scr-tag">C++</span><span class="scr-tag">C#</span><span class="scr-tag">Java</span><span class="scr-tag">JS</span><span class="scr-tag">HTML</span><span class="scr-tag">CSS</span><span class="scr-tag">Haskell</span><span class="scr-tag">MIPS</span><span class="scr-tag">Prolog</span>
+              <span class="scr-tag">C</span><span class="scr-tag">C++</span><span class="scr-tag">C#</span><span class="scr-tag">Java</span><span class="scr-tag">Python</span><span class="scr-tag">JavaScript</span><span class="scr-tag">TypeScript</span><span class="scr-tag">SQL</span><span class="scr-tag">Swift</span><span class="scr-tag">HTML/CSS</span><span class="scr-tag">FlutterFlow</span><span class="scr-tag">MIPS</span><span class="scr-tag">Haskell</span><span class="scr-tag">Scheme</span><span class="scr-tag">Prolog</span>
             </div>
-            <p class="scr-h2">// ENGINES</p>
+            <p class="scr-h2">// GAME DEV</p>
             <div class="skills-grid">
-              <span class="scr-tag">Unreal 4</span><span class="scr-tag">Godot</span><span class="scr-tag">GM Studio 2</span><span class="scr-tag">Unity/VS</span>
+              <span class="scr-tag">Unreal Engine 4/5</span><span class="scr-tag">Godot</span><span class="scr-tag">Game Maker Studio 2</span><span class="scr-tag">Unity / VS</span><span class="scr-tag">ImGui</span>
             </div>
-            <p class="scr-h2">// TOOLS</p>
+            <p class="scr-h2">// OS &amp; IDES</p>
             <div class="skills-grid">
-              <span class="scr-tag">Git</span><span class="scr-tag">GitHub</span><span class="scr-tag">Perforce</span><span class="scr-tag">Blender</span><span class="scr-tag">Photoshop</span><span class="scr-tag">ImGui</span><span class="scr-tag">JUnit</span><span class="scr-tag">Gauntlet</span>
+              <span class="scr-tag">Windows</span><span class="scr-tag">macOS</span><span class="scr-tag">Linux</span><span class="scr-tag">Ubuntu</span><span class="scr-tag">Visual Studio</span><span class="scr-tag">VS Code</span><span class="scr-tag">Rider</span><span class="scr-tag">Eclipse</span>
             </div>
-            <p class="scr-h2">// PLATFORMS</p>
+            <p class="scr-h2">// VERSION CONTROL</p>
             <div class="skills-grid">
-              <span class="scr-tag">Windows</span><span class="scr-tag">macOS</span><span class="scr-tag">Linux</span><span class="scr-tag">Ubuntu</span>
+              <span class="scr-tag">Git</span><span class="scr-tag">GitHub</span><span class="scr-tag">Bitbucket</span><span class="scr-tag">Perforce</span><span class="scr-tag">JFrog</span>
+            </div>
+            <p class="scr-h2">// CLOUD &amp; MLOPS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">AWS</span><span class="scr-tag">SageMaker</span><span class="scr-tag">Azure</span><span class="scr-tag">GCP</span><span class="scr-tag">EKS</span><span class="scr-tag">S3</span><span class="scr-tag">IAM</span><span class="scr-tag">Databricks</span><span class="scr-tag">Unity Catalog</span><span class="scr-tag">MLflow</span><span class="scr-tag">Arize</span><span class="scr-tag">Fiddler</span><span class="scr-tag">OpenTelemetry</span>
+            </div>
+            <p class="scr-h2">// CONTAINERS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Docker</span><span class="scr-tag">Kubernetes</span><span class="scr-tag">Helm</span><span class="scr-tag">Kubectl</span><span class="scr-tag">Terraform</span>
+            </div>
+            <p class="scr-h2">// CI/CD &amp; TESTS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Jenkins</span><span class="scr-tag">CI/CD pipelines</span><span class="scr-tag">GitHub Actions</span><span class="scr-tag">Automated testing</span><span class="scr-tag">Gauntlet</span><span class="scr-tag">JUnit</span><span class="scr-tag">MS Unit Testing</span><span class="scr-tag">MS C++ Unit Test</span>
+            </div>
+            <p class="scr-h2">// ML, AI &amp; APIS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Machine Learning</span><span class="scr-tag">Deep Learning</span><span class="scr-tag">PyTorch</span><span class="scr-tag">TensorFlow</span><span class="scr-tag">Scikit-learn</span><span class="scr-tag">NLP</span><span class="scr-tag">Q-Learning</span><span class="scr-tag">Unity ML-Agents</span><span class="scr-tag">Embedding Models</span><span class="scr-tag">Vector Indexing</span><span class="scr-tag">Flask</span><span class="scr-tag">REST APIs</span><span class="scr-tag">gRPC</span><span class="scr-tag">HTTP/2</span><span class="scr-tag">Postman</span><span class="scr-tag">OpenAI</span><span class="scr-tag">Anthropic Claude</span><span class="scr-tag">Strands Agents</span><span class="scr-tag">ADK Agents</span><span class="scr-tag">LangChain</span><span class="scr-tag">Model Registry</span><span class="scr-tag">MCP Tools/Skills</span><span class="scr-tag">Webex API Integration</span><span class="scr-tag">RAG (Retrieval-Augmented Generation)</span><span class="scr-tag">AI Guardrails</span>
+            </div>
+            <p class="scr-h2">// DATA &amp; VISUALS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Pandas</span><span class="scr-tag">NumPy</span><span class="scr-tag">Matplotlib</span><span class="scr-tag">Seaborn</span><span class="scr-tag">Tableau</span><span class="scr-tag">Power BI</span><span class="scr-tag">Streamlit</span>
+            </div>
+            <p class="scr-h2">// WEB</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Node.js</span><span class="scr-tag">React</span>
+            </div>
+            <p class="scr-h2">// PROCESS</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Agile</span><span class="scr-tag">JIRA</span><span class="scr-tag">OpsGenie</span><span class="scr-tag">Miro</span>
+            </div>
+            <p class="scr-h2">// ART</p>
+            <div class="skills-grid">
+              <span class="scr-tag">Blender</span><span class="scr-tag">Photoshop</span><span class="scr-tag">Illustrator</span><span class="scr-tag">Clip Studio Paint</span>
             </div>
             <div style="text-align:center;margin-top:6px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
           </div>
@@ -474,6 +514,12 @@ html{padding:0;}
           <div class="page" id="page-games">
             <p class="scr-h1">◀ GAMES</p>
             <p class="scr-p">▲▼ PICK · A: PLAY ON ITCH.IO</p>
+            <a class="game-card" href="https://gorillabman.itch.io/dijkstra-heatmap" target="_blank" rel="noopener">
+              <img src="images/games/dijkstra-heatmap.webp" alt="" width="630" height="500" loading="lazy" decoding="async">
+              <span class="game-title">Dijkstra Heatmap</span>
+              <span class="scr-tag">ADVENTURE</span>
+              <span class="game-desc">Sneak past guards, find six keys and fight a boss in a stealth game built on a live heat map.</span>
+            </a>
             <a class="game-card" href="https://gorillabman.itch.io/blackout" target="_blank" rel="noopener">
               <img src="images/games/blackout.webp" alt="" width="315" height="250" loading="lazy" decoding="async">
               <span class="game-title">Blackout</span>
@@ -569,14 +615,12 @@ html{padding:0;}
 
           <div class="page" id="page-contact">
             <p class="scr-h1">◀ CONTACT</p>
-            <p class="scr-h2">// EMAIL</p>
-            <p class="scr-p"><a href="mailto:bman7222@icloud.com" class="scr-link">bman7222@icloud.com</a></p>
-            <hr class="scr-divider"/>
-            <p class="scr-h2">// FIND ME</p>
-            <div class="stat-row"><span>GITHUB</span><a href="https://github.com/bman7222" target="_blank" class="scr-link stat-val">→ LINK</a></div>
-            <div class="stat-row"><span>LINKEDIN</span><a href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" class="scr-link stat-val">→ LINK</a></div>
-            <div class="stat-row"><span>ITCH.IO</span><a href="https://gorillabman.itch.io/" target="_blank" class="scr-link stat-val">→ LINK</a></div>
-            <div class="stat-row"><span>RESUME</span><a href="Brent_Goldstein_Resume.pdf" target="_blank" class="scr-link stat-val">→ PDF</a></div>
+            <p class="scr-p">▲▼ PICK · A: OPEN</p>
+            <a class="contact-row" href="mailto:bman7222@icloud.com"><span class="game-title">EMAIL</span><span class="game-desc">bman7222@icloud.com</span></a>
+            <a class="contact-row" href="https://github.com/bman7222" target="_blank" rel="noopener"><span class="game-title">GITHUB</span><span class="game-desc">github.com/bman7222</span></a>
+            <a class="contact-row" href="https://www.linkedin.com/in/brent-goldstein-638aa41b7/" target="_blank" rel="noopener"><span class="game-title">LINKEDIN</span><span class="game-desc">Brent Goldstein</span></a>
+            <a class="contact-row" href="https://gorillabman.itch.io/" target="_blank" rel="noopener"><span class="game-title">ITCH.IO</span><span class="game-desc">gorillabman.itch.io</span></a>
+            <a class="contact-row" href="Brent_Goldstein_Resume.pdf" target="_blank" rel="noopener"><span class="game-title">RESUME</span><span class="game-desc">Open the PDF</span></a>
             <div style="text-align:center;margin-top:4px;"><span class="scr-tag">B:MENU · SEL:SCROLL</span></div>
           </div>
 
@@ -670,28 +714,35 @@ function showPage(name){
     returnIndex = RETURN_YES;
     updateReturnCursors();
   }
-  if (name === 'games') {
-    gameIndex = 0;
-    updateGameCursor();
+  if (pickLists[name]) {
+    pickIndex = 0;
+    updatePickCursor();
   }
 }
 
-const gameCards = document.querySelectorAll('#page-games .game-card');
-let gameIndex = 0;
+const pickLists = {
+  games: document.querySelectorAll('#page-games .game-card'),
+  contact: document.querySelectorAll('#page-contact .contact-row'),
+};
+let pickIndex = 0;
 
-function updateGameCursor() {
-  gameCards.forEach((el, i) => el.classList.toggle('selected', i === gameIndex));
-  if (gameIndex === 0) document.getElementById('screenContent').scrollTop = 0;
-  else gameCards[gameIndex].scrollIntoView({ block: 'nearest' });
+function updatePickCursor() {
+  const items = pickLists[currentPage];
+  const sc = document.getElementById('screenContent');
+  items.forEach((el, i) => el.classList.toggle('selected', i === pickIndex));
+  if (pickIndex === 0) sc.scrollTop = 0;
+  else if (pickIndex === items.length - 1) sc.scrollTop = sc.scrollHeight;
+  else items[pickIndex].scrollIntoView({ block: 'nearest' });
 }
 
-function moveGame(step) {
-  gameIndex = (gameIndex + step + gameCards.length) % gameCards.length;
-  updateGameCursor();
+function movePick(step) {
+  const count = pickLists[currentPage].length;
+  pickIndex = (pickIndex + step + count) % count;
+  updatePickCursor();
 }
 
-function openGame() {
-  window.open(gameCards[gameIndex].href, '_blank', 'noopener');
+function openPick() {
+  pickLists[currentPage][pickIndex].click();
 }
 
 function updateCursors(){
@@ -764,8 +815,8 @@ function navDown() {
     returnIndex = (returnIndex + 1) % 2;
     updateReturnCursors();
     return;
-  } else if (currentPage === 'games') {
-    moveGame(1);
+  } else if (pickLists[currentPage]) {
+    movePick(1);
     return;
   } else {
     handleScrollDown();
@@ -783,8 +834,8 @@ function navUp() {
     returnIndex = (returnIndex - 1 + 2) % 2;
     updateReturnCursors();
     return;
-  } else if (currentPage === 'games') {
-    moveGame(-1);
+  } else if (pickLists[currentPage]) {
+    movePick(-1);
     return;
   } else {
     handleScrollUp();
@@ -802,8 +853,8 @@ function handleA() {
     return;
   }
 
-  if (currentPage === 'games') {
-    openGame();
+  if (pickLists[currentPage]) {
+    openPick();
     return;
   }
 
@@ -835,8 +886,8 @@ function handleSelect() {
     return;
   }
 
-  if (currentPage === 'games') {
-    moveGame(1);
+  if (pickLists[currentPage]) {
+    movePick(1);
     return;
   }
 
